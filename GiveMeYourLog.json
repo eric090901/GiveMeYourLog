@@ -1,0 +1,10 @@
+{
+  "Author": "LocalUser",
+  "Name": "GiveMeYourLog",
+  "InternalName": "GiveMeYourLog",
+  "Punchline": "招募板對應副本戰績、分類篩選與成員個人成績單檢視器",
+  "Description": "支援與遊戲招募板相同的分類篩選，讀取招募詳情隊員 ContentId，並自動對應目前招募副本顯示房主與所有已辨識隊員在該副本的成績資料。",
+  "Tags": ["ranking", "partyfinder", "utility"],
+  "DalamudApiLevel": 13,
+  "ApplicableVersion": "any"
+}

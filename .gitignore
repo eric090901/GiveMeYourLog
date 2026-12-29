@@ -1,0 +1,16 @@
+bin/
+obj/
+dist/
+publish/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+Local.props
+Thumbs.db
+.DS_Store
+cache/
+*.log
+cid_cache.json
+pfdiag_dump.txt

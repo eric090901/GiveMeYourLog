@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <PropertyGroup>
+    <!-- 複製此檔並命名為 Local.props，填入包含 Dalamud.dll 與 FFXIVClientStructs.dll 的資料夾（結尾保留反斜線）。 -->
+    <DalamudLibPath>C:\path\to\FFXIVSimpleLauncher\Dalamud\Injector\</DalamudLibPath>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/13.1.0">
+  <PropertyGroup>
+    <Version>0.2.9.0</Version>
+    <Authors>LocalUser</Authors>
+    <Description>FFXIV TC Party Finder and ranking viewer with PF category filter and manual-click CharaCard resolver.</Description>
+    <IsPackable>false</IsPackable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="GiveMeYourLog.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <Target Name="ValidateDalamudLibPath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(DalamudLibPath)' == '' Or !Exists('$(DalamudLibPath)Dalamud.dll')"
+           Text="[GiveMeYourLog] Cannot find Dalamud.dll at '$(DalamudLibPath)'. Run .\Setup-LocalProps.ps1 first (or check Local.props)." />
+    <Error Condition="!Exists('$(DalamudLibPath)FFXIVClientStructs.dll')"
+           Text="[GiveMeYourLog] Dalamud.dll found but FFXIVClientStructs.dll is missing at '$(DalamudLibPath)'. Select your complete TC Dalamud folder." />
+  </Target>
+</Project>

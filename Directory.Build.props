@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <!--
+    Dalamud.NET.Sdk/13.1.0 的 Sdk.props 會無條件覆寫 DalamudLibPath，
+    但支援以 DALAMUD_HOME 覆蓋。因此在 Sdk.props 執行前統一寫入 DALAMUD_HOME。
+  -->
+  <PropertyGroup>
+    <_HasCliDalamudLibPath>false</_HasCliDalamudLibPath>
+    <_HasCliDalamudLibPath Condition="'$(DalamudLibPath)' != ''">true</_HasCliDalamudLibPath>
+    <_HasLocalProps>false</_HasLocalProps>
+    <_HasLocalProps Condition="'$(_HasCliDalamudLibPath)' != 'true' And Exists('$(MSBuildThisFileDirectory)Local.props')">true</_HasLocalProps>
+  </PropertyGroup>
+
+  <!-- 1. 優先讀取本機 Local.props（已於 .gitignore 排除，不上傳 GitHub） -->
+  <Import Project="$(MSBuildThisFileDirectory)Local.props"
+          Condition="'$(_HasLocalProps)' == 'true'" />
+
+  <!-- 2. 相容 Local.props 內的 <DalamudLibPath>，去除尾端斜線後轉入 DALAMUD_HOME -->
+  <PropertyGroup Condition="'$(_HasLocalProps)' == 'true' And '$(DalamudLibPath)' != ''">
+    <_LocalWithSlash>$([MSBuild]::EnsureTrailingSlash('$(DalamudLibPath)'))</_LocalWithSlash>
+    <DALAMUD_HOME>$([System.IO.Path]::GetDirectoryName('$(_LocalWithSlash)'))</DALAMUD_HOME>
+  </PropertyGroup>
+
+  <!-- 3. 未指定 Local.props 與環境變數時，自動偵測常見啟動器路徑（繁中服優先） -->
+  <PropertyGroup Condition="'$(_HasCliDalamudLibPath)' != 'true' And '$(DALAMUD_HOME)' == '' And '$(AppData)' != ''">
+    <DALAMUD_HOME Condition="'$(DALAMUD_HOME)' == '' And Exists('$(AppData)\FFXIVSimpleLauncher\Dalamud\Injector\Dalamud.dll')">$(AppData)\FFXIVSimpleLauncher\Dalamud\Injector</DALAMUD_HOME>
+    <DALAMUD_HOME Condition="'$(DALAMUD_HOME)' == '' And Exists('$(AppData)\XIVLauncherTC\addon\Hooks\dev\Dalamud.dll')">$(AppData)\XIVLauncherTC\addon\Hooks\dev</DALAMUD_HOME>
+    <DALAMUD_HOME Condition="'$(DALAMUD_HOME)' == '' And Exists('$(AppData)\XIVLauncherTW\addon\Hooks\dev\Dalamud.dll')">$(AppData)\XIVLauncherTW\addon\Hooks\dev</DALAMUD_HOME>
+    <DALAMUD_HOME Condition="'$(DALAMUD_HOME)' == '' And Exists('$(AppData)\XIVLauncher\addon\Hooks\dev\Dalamud.dll')">$(AppData)\XIVLauncher\addon\Hooks\dev</DALAMUD_HOME>
+    <DALAMUD_HOME Condition="'$(DALAMUD_HOME)' == '' And Exists('$(AppData)\XIVLauncherCN\addon\Hooks\dev\Dalamud.dll')">$(AppData)\XIVLauncherCN\addon\Hooks\dev</DALAMUD_HOME>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(_HasCliDalamudLibPath)' != 'true' And '$(DALAMUD_HOME)' == '' And '$(LocalAppData)' != ''">
+    <DALAMUD_HOME Condition="'$(DALAMUD_HOME)' == '' And Exists('$(LocalAppData)\FFXIVSimpleLauncher\Dalamud\Injector\Dalamud.dll')">$(LocalAppData)\FFXIVSimpleLauncher\Dalamud\Injector</DALAMUD_HOME>
+    <DALAMUD_HOME Condition="'$(DALAMUD_HOME)' == '' And Exists('$(LocalAppData)\XIVLauncherTC\addon\Hooks\dev\Dalamud.dll')">$(LocalAppData)\XIVLauncherTC\addon\Hooks\dev</DALAMUD_HOME>
+    <DALAMUD_HOME Condition="'$(DALAMUD_HOME)' == '' And Exists('$(LocalAppData)\XIVLauncher\addon\Hooks\dev\Dalamud.dll')">$(LocalAppData)\XIVLauncher\addon\Hooks\dev</DALAMUD_HOME>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(_HasCliDalamudLibPath)' != 'true' And '$(DALAMUD_HOME)' == '' And '$(HOME)' != ''">
+    <DALAMUD_HOME Condition="'$(DALAMUD_HOME)' == '' And Exists('$(HOME)/.xlcore/dalamud/Hooks/dev/Dalamud.dll')">$(HOME)/.xlcore/dalamud/Hooks/dev</DALAMUD_HOME>
+  </PropertyGroup>
+
+  <!-- 4. 統一去除尾端斜線，避免 Sdk.props 補上 '/' 後出現雙斜線 -->
+  <PropertyGroup Condition="'$(_HasCliDalamudLibPath)' != 'true' And '$(DALAMUD_HOME)' != ''">
+    <_HomeWithSlash>$([MSBuild]::EnsureTrailingSlash('$(DALAMUD_HOME)'))</_HomeWithSlash>
+    <DALAMUD_HOME>$([System.IO.Path]::GetDirectoryName('$(_HomeWithSlash)'))</DALAMUD_HOME>
+  </PropertyGroup>
+</Project>
