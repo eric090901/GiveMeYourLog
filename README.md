@@ -16,3 +16,10 @@ FFXIV 繁中服（API 13）招募板與隊伍排名檢視器。
 2. `Directory.Build.props` 會自動偵測常見啟動器路徑；若放在自訂資料夾，請執行：
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\Setup-LocalProps.ps1
+   
+## 安裝方式（自訂插件庫）
+
+1. 開啟遊戲內的 `/xlplugins` → 點右下角 **設定（齒輪）** → **實驗性** → **自訂插件庫**。
+2. 貼上以下網址並按 **+** 新增，接著點擊 **儲存並關閉**：
+   ```text
+   [https://eric090901.github.io/GiveMeYourLog/repo.json](https://eric090901.github.io/GiveMeYourLog/repo.json)
